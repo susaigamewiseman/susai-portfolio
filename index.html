@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Susai J finance portfolio: DCF valuation, M&A analysis and sector research projects.">
+<title>Susai J finance portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  /* Layout: one narrow column; intro, project index, then one expandable write-up per project, skills at the end */
+  --bg:#f6f7fa; --surface:#ffffff; --ink:#131c2e; --muted:#5b667d; --line:#dfe3ec;
+  --accent:#1f3864; --accent-soft:#e6ecf7; --accent-ink:#ffffff; --warn-bg:#fff4e0; --warn-ink:#6b4500;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1424; --surface:#161e33; --ink:#e8ecf5; --muted:#9aa5bd; --line:#27324d;
+  --accent:#8fb0ee; --accent-soft:#1d2a47; --accent-ink:#0e1424; --warn-bg:#2d2412; --warn-ink:#f0cf8a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#161e33; --ink:#e8ecf5; --muted:#9aa5bd; --line:#27324d;
+  --accent:#8fb0ee; --accent-soft:#1d2a47; --accent-ink:#0e1424; --warn-bg:#2d2412; --warn-ink:#f0cf8a; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-block:48px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+header{display:grid;gap:14px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+h1{font-family:var(--font-display);font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+.lede{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:0}
+.contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.btn{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.email{font-size:14px;color:var(--muted);user-select:all;overflow-wrap:anywhere}
+
+section{padding-top:36px}
+h2{font-family:var(--font-display);font-size:1.4rem;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 20px;max-width:64ch}
+.index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.index a{display:block;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+
+.project{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px;min-width:0;scroll-margin-top:16px}
+.project h3{font-family:var(--font-display);font-size:1.25rem;margin:0 0 2px;line-height:1.3}
+.meta{font-size:13px;color:var(--muted);margin:0 0 12px}
+.project p{margin:0 0 10px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+.fact{background:var(--accent-soft);border-radius:8px;padding:10px 12px;min-width:0}
+.fact b{display:block;font-family:var(--font-display);font-size:1.05rem;color:var(--accent);overflow-wrap:anywhere}
+.fact span{font-size:12.5px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tag{font-size:12px;padding:3px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--accent);list-style-position:inside}
+details .body{padding-top:12px}
+details h4{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;font-weight:600}
+details ul{margin:0 0 8px;padding-left:20px}
+details li{margin:3px 0}
+.scroll{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.caveat{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:10px 14px;font-size:14px;margin:12px 0}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.box h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:2px 0}
+.note{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-width:70ch}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <p class="kicker">Finance portfolio</p>
+  <h1>Susai J</h1>
+  <p class="lede">Finance-trained analyst with three years of corporate operations experience at Tata Consultancy Services. This page documents seven valuation, modelling and research projects in detail: what I set out to do, how I did it, what I found and which tools I used.</p>
+  <div class="contact">
+    <a class="btn primary" href="https://linkedin.com/in/susai-game-wise-man-j" target="_blank" rel="noopener">LinkedIn profile</a>
+    <button class="btn" id="copy" type="button">Copy email</button>
+    <span class="email" id="email">susaigamewiseman@gmail.com</span>
+  </div>
+</header>
+
+<section>
+  <h2>Projects</h2>
+  <p class="sub">One capstone from the Boston Institute of Analytics and six projects from the First Quadrant Labs training program. Open any project for the full write-up.</p>
+  <ul class="index">
+    <li><a href="#hdfc">HDFC Bank model and DCF</a></li>
+    <li><a href="#upgrad">upGrad and Internshala M&amp;A</a></li>
+    <li><a href="#it">IT services</a></li>
+    <li><a href="#cement">Cement</a></li>
+    <li><a href="#auto">Automobile</a></li>
+    <li><a href="#utilities">Utilities</a></li>
+    <li><a href="#stakeholder">Stakeholder governance</a></li>
+  </ul>
+
+  <article class="project" id="hdfc">
+    <h3>HDFC Bank: three-statement model and DCF</h3>
+    <p class="meta">Capstone, Boston Institute of Analytics, Investment Banking and Financial Analytics</p>
+    <p>A full financial model of HDFC Bank: five years of actuals, five years of forecasts, and a discounted cash flow valuation with a sensitivity table.</p>
+    <div class="glance">
+      <div class="fact"><b>FY21 to FY30</b><span>5 years actual, 5 forecast</span></div>
+      <div class="fact"><b>10 sheets</b><span>linked model workbook</span></div>
+      <div class="fact"><b>WACC 10 to 12%</b><span>sensitivity range tested</span></div>
+      <div class="fact"><b>g 3 to 5%</b><span>terminal growth range</span></div>
+    </div>
+    <div class="tags"><span class="tag">Three-statement model</span><span class="tag">DCF</span><span class="tag">CAPM and WACC</span><span class="tag">Sensitivity analysis</span><span class="tag">Excel</span></div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>Objective</h4>
+        <p>Build an integrated financial model of HDFC Bank that forecasts its income statement, balance sheet and cash flows, and use it to estimate the value of the business.</p>
+        <h4>Context</h4>
+        <p>HDFC Bank is one of India's largest private sector banks. The period studied includes the merger of HDFC Ltd into the bank, which changes the size of the business sharply from FY24, so the forecasts had to be built on the enlarged entity.</p>
+        <h4>Model structure</h4>
+        <ul>
+          <li>Assumptions sheet driving the forecasts, plus a cost build-up</li>
+          <li>Income statement, balance sheet and cash flow statement, linked to each other</li>
+          <li>Asset schedule, equity schedule and ratio analysis</li>
+          <li>Valuation sheet with the DCF and two sensitivity tables</li>
+        </ul>
+        <h4>Valuation approach</h4>
+        <ul>
+          <li>Cost of equity from CAPM, using a risk-free rate, beta and expected market return</li>
+          <li>Discount rate from a weighted average cost of capital</li>
+          <li>Terminal value by the Gordon growth method at 4%</li>
+          <li>Enterprise value converted to equity value and a per-share figure, tested across WACC of 10 to 12% and terminal growth of 3 to 5%</li>
+        </ul>
+        <h4>Ratio work</h4>
+        <p>Margins, return on equity, interest coverage, liquidity and capital structure were tracked across the actual years to anchor the forecast assumptions.</p>
+        <h4>What I learned and would refine</h4>
+        <ul>
+          <li>A bank's deposits are part of its operating business, so an equity-based method such as free cash flow to equity or a dividend discount model, cross-checked with price to book and return on equity, is a better fit than free cash flow to the firm.</li>
+          <li>Forecast interest, other income and depreciation need to be modelled as explicit lines so that profit after tax follows a believable path.</li>
+          <li>The output should always be compared with the current market price before drawing a conclusion.</li>
+        </ul>
+        <h4>Tools</h4>
+        <p>Excel (linked statements, scenario and sensitivity tables) and PowerPoint for the capstone presentation.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="upgrad">
+    <h3>upGrad and Internshala: M&amp;A synergy and accretion analysis</h3>
+    <p class="meta">First Quadrant Labs</p>
+    <p>An analysis of upGrad's acquisition of a majority stake in Internshala: why the deal makes sense, how much value the combination could create, and what it does to the combined financials.</p>
+    <div class="glance">
+      <div class="fact"><b>90% stake</b><span>acquired, stock-swap structure</span></div>
+      <div class="fact"><b>Rs 60 to 110 Cr</b><span>estimated annual synergy</span></div>
+      <div class="fact"><b>Rs 500 to 900 Cr</b><span>estimated value of synergies</span></div>
+      <div class="fact"><b>5 to 10%</b><span>estimated EPS accretion</span></div>
+    </div>
+    <div class="tags"><span class="tag">M&amp;A</span><span class="tag">Synergy valuation</span><span class="tag">Pro forma statements</span><span class="tag">DCF</span><span class="tag">Comparable multiples</span></div>
+    <div class="caveat">Deal terms are from public reports. The financial figures for upGrad, the synergies and the valuation are my own estimates and assumptions for a training exercise, not company disclosures.</div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>The deal</h4>
+        <p>upGrad, an Indian education and skilling platform, acquired about 90% of Internshala, an internship and early-career marketplace, mainly through a share swap. Press reports suggested a value around Rs 100 crore for Internshala; the exact value was not disclosed.</p>
+        <h4>Strategic purpose</h4>
+        <ul>
+          <li>Market expansion into students and fresh graduates</li>
+          <li>Vertical integration into a "learn, intern, get hired" journey</li>
+          <li>Technology and employer-network synergies</li>
+          <li>Revenue diversification beyond course fees</li>
+          <li>Consolidation in a competitive edtech market</li>
+        </ul>
+        <h4>Cost synergies (estimated Rs 8 to 12 crore a year)</h4>
+        <div class="scroll"><table>
+          <tr><th>Cost category</th><th>Expected saving</th></tr>
+          <tr><td>Marketing and customer acquisition</td><td>10 to 15%</td></tr>
+          <tr><td>Technology and platform costs</td><td>5 to 10%</td></tr>
+          <tr><td>Administrative overheads</td><td>5 to 8%</td></tr>
+          <tr><td>Content development</td><td>5 to 7%</td></tr>
+        </table></div>
+        <h4>Revenue synergies</h4>
+        <p>The main value driver is cross-selling upGrad programs to Internshala's student base of over 15 million. At a 2% conversion and an average program value of Rs 25,000, the long-term pool is about Rs 750 crore. A realistic early capture of Rs 50 to 100 crore a year was assumed within three to four years.</p>
+        <p>Timeline: cost synergies in one to two years, revenue synergies in two to four years, full realisation in about three to five years.</p>
+        <h4>Pro forma view (estimates, Rs crore)</h4>
+        <div class="scroll"><table>
+          <tr><th>Metric</th><th>Before deal</th><th>After deal</th></tr>
+          <tr><td>Revenue</td><td>1,245</td><td>1,295</td></tr>
+          <tr><td>EBITDA</td><td>135</td><td>195</td></tr>
+          <tr><td>Net profit</td><td>68</td><td>123</td></tr>
+          <tr><td>Free cash flow</td><td>90</td><td>118</td></tr>
+        </table></div>
+        <p>Pro forma income statement, balance sheet (with goodwill and the equity issued in the swap) and cash flow were built for the combined entity.</p>
+        <h4>Valuation</h4>
+        <ul>
+          <li>DCF assumptions: revenue growth 15 to 20%, EBITDA margin 15%, WACC 11%, terminal growth 4%</li>
+          <li>Standalone upGrad about Rs 8,000 crore, Internshala Rs 100 to 150 crore, present value of synergies Rs 500 to 900 crore, giving a combined enterprise value of about Rs 8,600 to 9,000 crore</li>
+          <li>Cross-check with listed edtech peers (Coursera, Udemy, Chegg) at 4 to 7 times revenue</li>
+        </ul>
+        <h4>Accretion, returns and leverage</h4>
+        <ul>
+          <li>Expected EPS accretion of 5 to 10% within two to three years, because the deal is mostly paid in shares and adds revenue and cost savings</li>
+          <li>Debt to EBITDA improves from about 1.7 times to 1.4 times</li>
+        </ul>
+        <h4>Risks assessed</h4>
+        <p>Integration, cultural fit, over-estimated synergies (the highest severity), competition, regulation and technology, each scored for severity and likelihood.</p>
+        <h4>Tools</h4>
+        <p>Excel for the pro forma models and PowerPoint for the presentation.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="it">
+    <h3>IT services sector: TCS and Infosys</h3>
+    <p class="meta">First Quadrant Labs</p>
+    <p>Sector research on Indian IT services, followed by a financial comparison of its two largest listed companies.</p>
+    <div class="glance">
+      <div class="fact"><b>~85%</b><span>sector revenue from US and Europe</span></div>
+      <div class="fact"><b>18.6 vs 18.9</b><span>P/E, TCS vs Infosys</span></div>
+      <div class="fact"><b>50% vs 29%</b><span>ROE, TCS vs Infosys</span></div>
+      <div class="fact"><b>60 to 70%</b><span>of costs are people</span></div>
+    </div>
+    <div class="tags"><span class="tag">Industry research</span><span class="tag">Relative valuation</span><span class="tag">Ratio analysis</span><span class="tag">Trend analysis</span></div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>Sector overview</h4>
+        <p>Indian IT services is heavily export-led, with about 85% of revenue from the US and Europe. The sector is in a moderate-growth phase: discretionary spending is slow, while cost-optimisation and AI-led projects are growing.</p>
+        <h4>Outlook for 2026</h4>
+        <ul>
+          <li>Generative AI moving from pilots to production, with Gartner projecting about 11% growth in Indian IT services spending</li>
+          <li>A trade-off: AI deflates traditional BPO and testing revenue while creating new work in AI customisation and data engineering</li>
+          <li>Global capability centres in India growing as a source of high-end engineering work</li>
+          <li>Banking, financial services and insurance showing early recovery</li>
+        </ul>
+        <h4>Business model</h4>
+        <ul>
+          <li>Cost structure dominated by people (60 to 70% of costs), with automation and offshoring as the efficiency levers</li>
+          <li>Revenue mix shifting towards recurring managed services and value-based pricing</li>
+        </ul>
+        <h4>Company comparison</h4>
+        <div class="scroll"><table>
+          <tr><th>Metric</th><th>TCS</th><th>Infosys</th><th>Reading</th></tr>
+          <tr><td>P/E</td><td>18.6</td><td>18.9</td><td>The market values their earnings almost equally</td></tr>
+          <tr><td>ROE</td><td>50%</td><td>29%</td><td>TCS earns much more on shareholder capital</td></tr>
+        </table></div>
+        <p>Sales trends for both companies were charted over multiple years and used to judge growth consistency and its direction.</p>
+        <h4>Conclusion</h4>
+        <p>Sales growth was strong and consistent, which supports a long-term view, but growth is stabilising, so the study favours a gradual and selective approach over aggressive buying.</p>
+        <h4>Tools</h4>
+        <p>Excel (company workbooks for TCS and Infosys, ratio sheet) and PowerPoint.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="cement">
+    <h3>Cement sector research</h3>
+    <p class="meta">First Quadrant Labs</p>
+    <p>An industry and company study of Indian cement, built to find the companies with the strongest investment case and to compare their cost structures and risks.</p>
+    <div class="glance">
+      <div class="fact"><b>5 companies</b><span>compared on valuation metrics</span></div>
+      <div class="fact"><b>5 to 8%</b><span>near-term demand growth view</span></div>
+      <div class="fact"><b>~1,450 C</b><span>kiln temperature for clinker</span></div>
+      <div class="fact"><b>9 factors</b><span>in the risk comparison</span></div>
+    </div>
+    <div class="tags"><span class="tag">Industry research</span><span class="tag">Cost structure</span><span class="tag">Risk matrix</span><span class="tag">Valuation multiples</span></div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>Objective</h4>
+        <p>Assess the sector's drivers, costs, competition and regulation, and combine numbers (ratios, valuation, cost structure) with judgement (management quality, ESG, policy) to compare companies.</p>
+        <h4>Industry fundamentals</h4>
+        <p>Cement demand follows housing, commercial real estate and public infrastructure. The study covers the production chain from limestone extraction to clinker, grinding and distribution.</p>
+        <h4>What moves the sector</h4>
+        <ul>
+          <li>Infrastructure programs such as Bharatmala and PM Gati Shakti, and housing schemes</li>
+          <li>Energy, coal and freight costs, which drive margins</li>
+          <li>Regulation on emissions and mining, and the move to low-carbon cement</li>
+          <li>Regional differences: the South and West have been stronger, the East more volatile</li>
+        </ul>
+        <h4>Company comparison</h4>
+        <ul>
+          <li>Cost build-up for the two largest groups: power and fuel, freight, raw materials and other costs, with efficiency levers such as waste-heat recovery, renewable power and captive limestone</li>
+          <li>A risk table covering input cost, demand, pricing power, leverage, regulation and execution</li>
+          <li>A positioning matrix of execution risk against market position for the main listed companies</li>
+          <li>A valuation table comparing EPS, P/E, EBITDA margin and debt to equity across five companies</li>
+        </ul>
+        <h4>Output</h4>
+        <p>The study separated near-term picks (margin and volume recovery) from long-term core holdings (stability and compounding), and named the companies with limited earnings visibility.</p>
+        <h4>Tools</h4>
+        <p>Excel and PowerPoint, with public company data.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="auto">
+    <h3>Automobile sector research</h3>
+    <p class="meta">First Quadrant Labs</p>
+    <p>A sector study of the automobile industry plus an eleven-year ratio analysis of a leading Indian car maker, used to judge profitability, valuation and efficiency.</p>
+    <div class="glance">
+      <div class="fact"><b>FY14 to FY25</b><span>eleven years of ratios</span></div>
+      <div class="fact"><b>EPS 4 to 5x</b><span>growth over the period</span></div>
+      <div class="fact"><b>P/E 187x to 37x</b><span>valuation compression</span></div>
+      <div class="fact"><b>ROE 7% to 20%</b><span>range across the cycle</span></div>
+    </div>
+    <div class="tags"><span class="tag">Sector research</span><span class="tag">Trend analysis</span><span class="tag">ROE, ROA, P/E, P/S</span><span class="tag">Risk-return</span></div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>Sector view</h4>
+        <ul>
+          <li>Growth drivers: income, urbanisation, EV policy, infrastructure and technology</li>
+          <li>Challenges: cyclical demand, raw material and fuel costs, emission rules and supply chains</li>
+          <li>Trends: electrification, software-defined vehicles, advanced driver assistance, and semiconductor and rare-earth supply risk</li>
+        </ul>
+        <h4>Investment drivers examined</h4>
+        <p>Volume cycles, product mix and premiumisation, pricing power, operating leverage, the EV transition and policy support.</p>
+        <h4>Risk and return by category</h4>
+        <div class="scroll"><table>
+          <tr><th>Category</th><th>Financial strength</th><th>Risk</th></tr>
+          <tr><td>Large global makers</td><td>Strong and stable</td><td>Medium</td></tr>
+          <tr><td>EV leaders</td><td>High growth, volatile</td><td>Medium to high</td></tr>
+          <tr><td>Indian EV makers</td><td>Improving</td><td>Medium</td></tr>
+          <tr><td>EV start-ups</td><td>Weak to moderate</td><td>High</td></tr>
+        </table></div>
+        <h4>Eleven-year financial analysis (March 2014 to March 2025)</h4>
+        <ul>
+          <li>Return on equity peaked near 20% in FY17, fell to about 7% in FY22 and recovered to around 15 to 16%</li>
+          <li>Earnings per share rose from about Rs 91 to about Rs 462</li>
+          <li>The price-to-earnings multiple compressed from about 187 times to about 37 times, and price-to-sales from about 12 times to 3.5 times</li>
+          <li>Return on assets stayed high, showing efficient use of capital</li>
+        </ul>
+        <h4>Conclusion</h4>
+        <p>Quality leaders with strong brands, diversified portfolios and healthy cash flows are better placed to fund the EV transition. Main risks are demand cycles, interest rates, EV capital spending and commodity prices.</p>
+        <h4>Tools</h4>
+        <p>Excel (balance sheet, profit and loss, cash flow and ratio sheets) and PowerPoint.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="utilities">
+    <h3>Utilities (power) sector research</h3>
+    <p class="meta">First Quadrant Labs</p>
+    <p>A study of how Indian power companies earn their money, what can go wrong, and how Tata Power and Adani Power compare on returns and leverage.</p>
+    <div class="glance">
+      <div class="fact"><b>120 to 180 days</b><span>typical SEB payment delay</span></div>
+      <div class="fact"><b>37%</b><span>Tata EBITDA margin, FY25</span></div>
+      <div class="fact"><b>3.7x to 1.8x</b><span>Tata debt to equity trend</span></div>
+      <div class="fact"><b>59x to 0.7x</b><span>Adani debt to equity trend</span></div>
+    </div>
+    <div class="tags"><span class="tag">Sector research</span><span class="tag">Credit and counterparty risk</span><span class="tag">ROE and leverage</span><span class="tag">Peer comparison</span></div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>Sector structure</h4>
+        <p>Electricity generation, transmission and distribution, plus gas and water utilities. Demand is stable, returns are regulated, and the sector is moving towards renewables and smart grids.</p>
+        <h4>Key analytical topics</h4>
+        <ul>
+          <li>Power purchase agreements: long-term, short-term, government (DISCOM) and corporate, and why fuel pass-through clauses protect margins</li>
+          <li>Fuel: fuel can be 60 to 75% of a thermal plant's cost, so supply security and import exposure drive risk</li>
+          <li>Project pipelines and clearances: environmental, land, fuel linkage and water, and how they affect timelines and cost</li>
+          <li>Coal-focused against renewable-focused companies: capacity, pipeline, tariffs and construction time</li>
+          <li>State electricity boards: stretched liquidity delays payments to generators, raising receivable days and pressure on debt service coverage</li>
+        </ul>
+        <h4>Company risk ranking</h4>
+        <div class="scroll"><table>
+          <tr><th>Tier</th><th>Companies</th></tr>
+          <tr><td>Very low risk</td><td>Power Grid</td></tr>
+          <tr><td>Low risk</td><td>NTPC</td></tr>
+          <tr><td>Moderate</td><td>Tata Power</td></tr>
+          <tr><td>Moderate to high</td><td>JSW Energy</td></tr>
+          <tr><td>High</td><td>Adani Power, Reliance Power</td></tr>
+        </table></div>
+        <p>Ranked on fuel exposure, counterparty quality, regulatory protection and balance sheet strength.</p>
+        <h4>Tata Power compared with Adani Power</h4>
+        <ul>
+          <li>Tata: return on equity mostly 5 to 15%, debt to equity falling from about 3.7 to 1.75, EBITDA margin up from about 15% to 37% (FY16 to FY25)</li>
+          <li>Adani: very high leverage and negative equity returns in FY17 to FY20, followed by deleveraging to below 1 time debt to equity and a strong recovery in returns</li>
+        </ul>
+        <h4>Conclusion</h4>
+        <p>The sector is in a structural growth phase supported by demand, renewables and long-term contracts, but remains capital intensive and exposed to interest rates, fuel prices and regulation. Stable, regulated and renewable-heavy profiles suit defensive investors; turnaround stories need closer monitoring.</p>
+        <h4>Tools</h4>
+        <p>Excel (profit and loss, balance sheet and ratio sheets for both companies) and PowerPoint.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="project" id="stakeholder">
+    <h3>Stakeholder management and governance framework</h3>
+    <p class="meta">First Quadrant Labs</p>
+    <p>A framework for managing creditors, shareholders, management, employees and regulators through a corporate restructuring, and for governing the company afterwards.</p>
+    <div class="glance">
+      <div class="fact"><b>5 groups</b><span>stakeholders assessed</span></div>
+      <div class="fact"><b>3 tiers</b><span>negotiation approach</span></div>
+      <div class="fact"><b>12 to 18 months</b><span>steering committee period</span></div>
+      <div class="fact"><b>3 layers</b><span>of KPIs</span></div>
+    </div>
+    <div class="tags"><span class="tag">Restructuring</span><span class="tag">Governance</span><span class="tag">KPI design</span><span class="tag">Stakeholder communication</span></div>
+    <details>
+      <summary>Read the full project</summary>
+      <div class="body">
+        <h4>Objective</h4>
+        <p>Create structured frameworks for formulating restructuring options, balancing the interests of creditors, shareholders and management, and reaching consensus so the plan can be executed smoothly.</p>
+        <h4>Stakeholder impact matrix</h4>
+        <div class="scroll"><table>
+          <tr><th>Stakeholder</th><th>Impact</th><th>Risk</th><th>Action</th></tr>
+          <tr><td>Creditors</td><td>Recovery, covenants</td><td>Default, haircuts</td><td>Give clarity and scenarios</td></tr>
+          <tr><td>Shareholders</td><td>Dilution, value</td><td>Loss of control</td><td>Transparent valuation</td></tr>
+          <tr><td>Management</td><td>Roles, KPIs</td><td>Capability gaps</td><td>Clear mandates</td></tr>
+          <tr><td>Employees</td><td>Job security</td><td>Attrition</td><td>Consistent updates</td></tr>
+          <tr><td>Regulators</td><td>Compliance</td><td>Delays</td><td>Early submission</td></tr>
+        </table></div>
+        <h4>Communication strategy</h4>
+        <ul>
+          <li>Transparency without giving up negotiating position</li>
+          <li>Consistent messages across the board, management, advisers and counsel</li>
+          <li>Tailored content for each group, on a regular and predictable schedule, with channels for feedback</li>
+          <li>For creditors: cash flow forecasts, liquidation analysis and expected recovery bands. For shareholders: the case for restructuring, equity-preserving options and governance improvements</li>
+        </ul>
+        <h4>Negotiation framework</h4>
+        <ul>
+          <li>Tier 1: one-to-one talks with the largest lenders and shareholders, under confidentiality</li>
+          <li>Tier 2: committee and working-group sessions to align on principles</li>
+          <li>Tier 3: roll-out of the final plan through a press release, investor call and internal communication</li>
+        </ul>
+        <h4>Post-restructuring governance</h4>
+        <p>A tiered structure: board of directors, a restructuring steering committee (active for 12 to 18 months), executive management, functional leaders, and audit and risk.</p>
+        <h4>Monitoring and KPIs</h4>
+        <ul>
+          <li>Financial: EBITDA, cash flow coverage, working capital cycle, debt service coverage and covenant compliance</li>
+          <li>Operational: production efficiency, capacity utilisation, supply chain stability, customer churn, sales growth and cost-reduction milestones</li>
+          <li>Governance: policy adherence and the cadence of board and committee meetings</li>
+        </ul>
+        <h4>Tools</h4>
+        <p>PowerPoint and structured frameworks. The reporting cadence and KPI design draw on my day-to-day dashboard work at TCS.</p>
+      </div>
+    </details>
+  </article>
+</section>
+
+<section>
+  <h2>Skills and background</h2>
+  <p class="sub">What I use in this work, and where I use it every day.</p>
+  <div class="skills">
+    <div class="box"><h3>Analysis</h3><ul><li>DCF valuation</li><li>Comparable company analysis</li><li>Three-statement forecasting</li><li>Financial statement and ratio analysis</li><li>M&amp;A synergy and accretion analysis</li></ul></div>
+    <div class="box"><h3>Tools</h3><ul><li>Excel</li><li>Power BI</li><li>Tableau</li><li>PowerPoint</li></ul></div>
+    <div class="box"><h3>Experience and training</h3><ul><li>Workflow Specialist, Tata Consultancy Services (since Sep 2023)</li><li>Investment Banking and Financial Analytics, Boston Institute of Analytics</li><li>J.P. Morgan Investment Banking job simulation, Forage</li><li>B.Com, St. Xavier's College, Palayamkottai</li></ul></div>
+  </div>
+</section>
+
+<p class="note">These are academic and training projects. They are not research reports, investment advice or recommendations to buy or sell any security. Figures come from public sources and my own assumptions and may be out of date.</p>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy'),em=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    var t=em.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(em);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Select and copy'}
+    try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied'},sel)}catch(e){sel()}
+    setTimeout(function(){btn.textContent='Copy email'},2000);
+  });
+  function openFromHash(){var h=location.hash.slice(1);var a=h&&document.getElementById(h);if(a){var d=a.querySelector('details');if(d)d.open=true}}
+  window.addEventListener('hashchange',openFromHash);openFromHash();
+})();
+</script>
+
+</body>
+</html>
